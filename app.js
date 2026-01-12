@@ -16,7 +16,7 @@ const BELT_NAMES = [
   "4th Dan",
   "5th Dan",
 ];
-const BELT_STREAK_THRESHOLD = 1;
+const BELT_STREAK_THRESHOLD = 3;
 const BELT_STYLES = {
   1: { primary: "#fff", center: "", stripes: 0 },
   2: { primary: "#fff", center: "#c8c353", stripes: 0 },
@@ -259,23 +259,21 @@ function addUnlockedBelt(levelNumber) {
 }
 
 function spawnConfetti() {
-  if (!elements.beltModal) {
-    return;
-  }
   const confetti = document.createElement("div");
   confetti.className = "confetti";
   const colors = ["#e92326", "#2c6ba9", "#1a7b56", "#c8c353", "#fff"];
-  for (let i = 0; i < 24; i += 1) {
+  for (let i = 0; i < 70; i += 1) {
     const piece = document.createElement("span");
     piece.className = "confetti-piece";
     piece.style.left = `${Math.random() * 100}%`;
+    piece.style.top = `${Math.random() * 40}%`;
     piece.style.background = colors[i % colors.length];
-    piece.style.animationDelay = `${Math.random() * 0.3}s`;
-    piece.style.transform = `translateY(-30px) rotate(${Math.random() * 180}deg)`;
+    piece.style.animationDelay = `${Math.random() * 0.4}s`;
+    piece.style.transform = `translateY(-60px) rotate(${Math.random() * 220}deg)`;
     confetti.appendChild(piece);
   }
-  elements.beltModal.appendChild(confetti);
-  setTimeout(() => confetti.remove(), 1400);
+  document.body.appendChild(confetti);
+  setTimeout(() => confetti.remove(), 1800);
 }
 
 function setNextEnabled(enabled) {
@@ -388,9 +386,11 @@ function playSound(type) {
   } else if (type === "wrong") {
     playTone(220, 0.2, 0, "triangle");
   } else if (type === "belt") {
-    playTone(440, 0.12, 0);
-    playTone(660, 0.12, 0.1);
-    playTone(880, 0.12, 0.2);
+    playTone(392, 0.18, 0);
+    playTone(523, 0.18, 0.08);
+    playTone(659, 0.2, 0.16);
+    playTone(784, 0.22, 0.24);
+    playTone(1046, 0.25, 0.32, "triangle");
   }
 }
 
