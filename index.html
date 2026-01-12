@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TKD Knowledge Quiz</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">HED TKD 🥋</p>
+        <h1>Knowledge Quiz! ⚡</h1>
+        <p class="subhead">
+          Train your theory with fast rounds and instant feedback 🎯
+        </p>
+        <p>
+         - Get a streak of 3 to unlock the belt 🥋
+        </p>
+        <p>
+         - Add a timer to really test your skills 🐱‍👤
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="controls">
+          <label class="control">
+            <span>Pick a level 🎯</span>
+            <select id="levelSelect" disabled>
+              <option value="all">All levels</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="toggle">
+            <input id="timerToggle" type="checkbox" checked />
+            Timer mode ⏱️
+          </label>
+          <label class="control small" id="timerControl">
+            <span>Time per question ⏳</span>
+            <select id="timerSelect">
+              <option value="10">10s</option>
+              <option value="15" selected>15s</option>
+              <option value="20">20s</option>
+            </select>
+          </label>
+          <label class="toggle">
+            <input id="soundToggle" type="checkbox" checked />
+            Sound on 🔊
+          </label>
+        </div>
+
+        <div id="status" class="status">Loading questions...</div>
+
+        <div id="quiz" class="quiz" aria-live="polite">
+          <div class="question">
+            <span id="questionCount" class="count"></span>
+            <h2 id="questionText">Ready when you are.</h2>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span>Streak 🔥</span>
+              <strong id="streakValue">0</strong>
+            </div>
+            <div class="stat">
+              <span>Multiplier ✨</span>
+              <strong id="multiplierValue">1x</strong>
+            </div>
+            <div class="stat" id="timerStat">
+              <span>Time ⏱️</span>
+              <strong id="timerValue">--</strong>
+            </div>
+          </div>
+          <div id="answers" class="answers"></div>
+          <div id="feedback" class="feedback" role="status"></div>
+          <div id="summary" class="summary is-hidden" aria-live="polite">
+            <div class="summary-card">
+              <p class="summary-kicker">Final score</p>
+              <div class="summary-score">
+                <span id="summaryScore">0</span>
+                <small id="summaryTotal">/ 0</small>
+              </div>
+            </div>
+            <div class="summary-card">
+              <p class="summary-kicker">Belts unlocked</p>
+              <div id="summaryBelts" class="summary-belts"></div>
+              <p id="summaryEmpty" class="summary-empty">No belts unlocked yet.</p>
+            </div>
+          </div>
+          <div class="footer">
+            <div class="score">
+              <span>Score 🏆</span>
+              <strong id="scoreValue">0</strong>
+            </div>
+            <div class="footer-actions">
+              <button id="startBtn" class="primary" disabled>Start quiz 🚀</button>
+              <button id="nextBtn" class="ghost is-hidden" disabled>Next ➜</button>
+              <button id="endBtn" class="ghost is-hidden" type="button">End quiz</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <div id="beltModal" class="belt-modal" aria-hidden="true" hidden>
+      <div class="belt-card">
+        <p class="belt-kicker">Belt unlocked !!</p>
+        <h3 id="beltTitle">10th Kup</h3>
+        <div class="belt-swatch" id="beltSwatch"></div>
+        <div class="belt-stripes" id="beltStripes"></div>
+        <p id="beltMessage">Keep the streak alive.</p>
+        <button id="beltClose" class="primary">Back to quiz</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
